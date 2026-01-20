@@ -1,0 +1,126 @@
+-- Close button
+local close = Instance.new("TextButton", main)
+close.Size = UDim2.fromOffset(32,32)
+close.Position = UDim2.new(1,-40,0,6)
+close.Text = "✕"
+close.Font = Enum.Font.Gotham
+close.TextSize = 18
+close.BackgroundColor3 = Color3.fromRGB(240,230,255)
+close.TextColor3 = Color3.fromRGB(120,80,160)
+Instance.new("UICorner", close).CornerRadius = UDim.new(1,0)
+
+-- Reopen Circle
+local circle = Instance.new("TextButton")
+circle.Size = UDim2.fromOffset(48,48)
+circle.Position = UDim2.new(0,20,0.5,-24)
+circle.Text = "WCUE"
+circle.Font = Enum.Font.Gotham
+circle.TextSize = 14
+circle.TextColor3 = Color3.fromRGB(255,255,255)
+circle.BackgroundColor3 = Color3.fromRGB(180,150,255)
+circle.Visible = false
+circle.Parent = gui
+Instance.new("UICorner", circle).CornerRadius = UDim.new(1,0)
+local cStroke = Instance.new("UIStroke", circle)
+)cStroke.Color = Color3.new(1,1,1)
+cStroke.Thickness = 2
+
+circle.MouseButton1Click:Connect(function()
+main.Visible = true
+circle.Visible = false
+end)
+
+close.MouseButton1Click:Connect(function()
+main.Visible = false
+circle.Visible = true
+end)
+
+-- Footer
+local footer = Instance.new("TextLabel", main)
+footer.Size = UDim2.new(1,-12,0,20)
+footer.Position = UDim2.new(0,6,1,-22)
+footer.BackgroundTransparency = 1
+footer.Text = "by luna/moonie"
+footer.Font = Enum.Font.Gotham
+footer.TextSize = 12
+footer.TextXAlignment = Enum.TextXAlignment.Right
+footer.TextColor3 = Color3.fromRGB(150,120,200)
+
+-- Buttons holder
+local holder = Instance.new("Frame", main)
+holder.Size = UDim2.new(1,-24,1,-90)
+holder.Position = UDim2.new(0,12,0,60)
+holder.BackgroundTransparency = 1
+
+local layout = Instance.new("UIListLayout", holder)
+layout.Padding = UDim.new(0,10)
+
+local function makeButton(text, callback)
+local b = Instance.new("TextButton", holder)
+b.Size = UDim2.new(1,0,0,44)
+b.Text = text
+b.Font = Enum.Font.Gotham
+b.TextSize = 14
+b.BackgroundColor3 = Color3.fromRGB(220,200,255)
+b.TextColor3 = Color3.fromRGB(90,60,140)
+Instance.new("UICorner", b).CornerRadius = UDim.new(0,14)
+local s = Instance.new("UIStroke", b)  
+s.Color = Color3.new(1,1,1)  
+s.Thickness = 1.5 
+b.MouseButton1Click:Connect(callback)
+
+end
+
+-- ================= WINGS + FLY =================
+local flapConn
+local flyConn
+local flying = false
+local wingFolder
+
+local function removeWings()
+local char = getChar()
+if char:FindFirstChild("WCUE_Wings") then
+char.WCUE_Wings:Destroy()
+wingFolder = nil
+end
+end
+
+local function spawnWings()
+local char = getChar()
+if char:FindFirstChild("WCUE_Wings") then return end
+local hrp = char:WaitForChild("HumanoidRootPart")
+
+wingFolder = Instance.new("Folder", char)  
+wingFolder.Name = "WCUE_Wings"  
+
+local numParts = 9  
+for side = -1,1,2 do  
+    for i=1,numParts do  
+        local p = Instance.new("Part")  
+        local width = 0.3  
+        local height = 2 + i*0.3  
+        local length = 6 + i*1.2 -- original Z-axis  
+        p.Size = Vector3.new(width,height,length)  
+        p.CanCollide = false  
+        p.Anchored = false  
+        p.Material = Enum.Material.Neon  
+        p.Color = Color3.fromRGB(200,180,255)  
+        p.Transparency = 0.25  
+        p.Parent = wingFolder  
+
+        -- Curve positioning  
+        local angleUp = math.rad(15 + i*3)  
+        local angleSide = math.rad(side * (30 + i*5))  
+        local offsetX = side*(1.5 + i*0.3)  
+        local offsetY = 1.5 + i*0.2  
+        local offsetZ = -0.5 + i*0.05  
+
+        p.CFrame = hrp.CFrame *  
+            CFrame.new(offsetX, offsetY, offsetZ) *  
+            CFrame.Angles(angleUp,0,angleSide)  
+
+        local weld = Instance.new("WeldConstraint", p)  
+        weld.Part0 = hrp  
+        weld.Part1 = p  
+
+        local a0 = Instance.new("Attachment", p
